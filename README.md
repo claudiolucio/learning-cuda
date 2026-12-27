@@ -13,8 +13,13 @@ If you can follow a C++ loop and read a pointer, you're ready. No previous GPU p
 | --- | --- | --- |
 | [01 · One thread per element](docs/01-vector-add.md) | How do thousands of threads find their own inputs? | [Vector addition](examples/vector_add.cu) |
 | [02 · Working together](docs/02-shared-memory.md) | When can a thread safely read another thread's result? | [Tile reversal](examples/reverse_tiles.cu) |
+| [03 · Matrix multiplication](docs/03-matrix.md) | Which thread owns each output cell? | [Direct kernel](examples/matrix_mul.cu) |
+| [04 · Tiled matrix multiplication](docs/04-tiling.md) | How can neighbors reuse the same inputs? | [Tiled kernel](examples/matrix_mul.cu) |
+| [05 · Memory coalescing](docs/05-coalescing.md) | Which addresses does a warp request together? | [Two copy patterns](examples/copy.cuh) |
+| [06 · Parallel reduction](docs/06-reduction.md) | How do many blocks produce one sum? | [Tree reduction](examples/reduction.cu) |
+| [07 · Performance profiling](docs/07-profiling.md) | How much does access order cost on your GPU? | [CUDA events](examples/profile.cu) |
 
-Each lesson has a prediction, a runnable experiment and a checkpoint with a hidden answer. Both programs exit with an error if the GPU and CPU disagree.
+Each lesson has a prediction, a runnable experiment and a checkpoint with a hidden answer. Run commands from the repository root. After editing a source file, rebuild with `cmake --build build`.
 
 ## Build on Linux
 
@@ -36,7 +41,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Expect two passing tests. `native` targets the GPU visible during configuration.
+Expect six passing tests: lessons 03 and 04 share one executable so you can compare both kernels on identical inputs. `native` targets the GPU visible during configuration.
 If you build on a different machine, replace `native` with the [target compute capability](https://developer.nvidia.com/cuda-gpus) without the decimal point (for example, `86` for 8.6).
 
 Tested on a GeForce RTX 2050 with CUDA 13.5 and GCC 16.2.

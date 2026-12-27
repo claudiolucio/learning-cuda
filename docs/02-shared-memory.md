@@ -51,3 +51,5 @@ The last block contains threads with no data. They must skip both memory operati
 </details>
 
 **Independent challenge:** Replace reversal with a one-position left rotation inside each tile. For `[16, 17, 18]`, expect `[17, 18, 16]`. Update the CPU reference with `std::rotate` first, confirm the old kernel fails, then change the shared slot each thread reads. Test a tile containing just one value.
+
+[Next: Matrix multiplication →](03-matrix.md)
